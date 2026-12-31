@@ -1263,40 +1263,6 @@
     }
   }
 
-  function exportFilteredCsv() {
-    const rows = getFilteredInscriptions();
-    const headers = ["ID", "Object_ID", "Title", "Ruler", "Dynasty", "Period", "Material", "Object_Type", "Dimensions", "Origin", "Repository", "Lines", "Verses", "PDF_File"];
-    const csvLines = [
-      headers.join(","),
-      ...rows.map((r) =>
-        [
-          r.id,
-          r.object_id,
-          `"${(r.title || "").replace(/"/g, '""')}"`,
-          `"${(r.ruler || "").replace(/"/g, '""')}"`,
-          `"${(r.dynasty || "").replace(/"/g, '""')}"`,
-          `"${(r.period || "").replace(/"/g, '""')}"`,
-          `"${(r.material || "").replace(/"/g, '""')}"`,
-          `"${(r.object_type || "").replace(/"/g, '""')}"`,
-          `"${(r.dimensions || "").replace(/"/g, '""')}"`,
-          `"${(r.place_label || "").replace(/"/g, '""')}"`,
-          `"${(r.repository || "").replace(/"/g, '""')}"`,
-          r.line_count,
-          r.verse_count,
-          r.pdf_file,
-        ].join(",")
-      ),
-    ];
-
-    const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "Siddham_Filtered_Inscriptions_Catalogue.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
   function bindEvents() {
     // Nav Tabs
     document.querySelectorAll(".nav-tab").forEach((btn) => {
@@ -1363,7 +1329,7 @@
     });
     document.getElementById("resetFiltersBtn")?.addEventListener("click", resetFilters);
 
-    // View Toggles (Grid / Table / Bookmarks / Export CSV)
+    // View Toggles (Grid / Table / Bookmarks)
     document.getElementById("viewGridBtn")?.addEventListener("click", () => {
       state.viewMode = "grid";
       document.getElementById("viewGridBtn").classList.add("active");
@@ -1382,7 +1348,6 @@
       state.currentPage = 1;
       renderExplorer();
     });
-    document.getElementById("exportCsvBtn")?.addEventListener("click", exportFilteredCsv);
 
     // Load More
     document.getElementById("loadMoreBtn")?.addEventListener("click", () => {
