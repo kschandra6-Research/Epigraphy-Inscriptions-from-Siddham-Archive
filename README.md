@@ -74,7 +74,6 @@ The archive spans five centuries of early classical and early medieval South Asi
   - **Classical Metre** (*Chandas*)
   - **Bookmarked Records** (stored in browser `localStorage`)
 - **Dual View Layouts**: Switch between a visual **Cards Grid View** and a compact **Data Table View**.
-- **📥 CSV Dataset Export**: Download currently filtered search results with metadata in one click.
 
 ### 3. 🗺️ Interactive Geographic Map (Leaflet GIS)
 - Plotted coordinates for ancient sites across India, Bangladesh, and Pakistan (e.g., Prayagraj, Eraṇ, Mandasor, Nālandā, Vārāṇasī, Ajaṇṭā, Junāgaḍh, Dāmodarpur, Mahurjhari).
